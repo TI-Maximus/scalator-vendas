@@ -1,0 +1,527 @@
+<!doctype html>
+<!-- data-theme="light": a página de vendas não segue o tema escuro do sistema.
+     As faixas escuras daqui são a cor "noite" da marca, não o tema escuro. -->
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Scalator</title>
+<meta name="description" content="O Scalator monta a escala da semana, mostra a cobertura dia a dia e sinaliza os riscos de jornada antes de você publicar. Pronto para as 42 horas e as duas folgas da EC 141/2026.">
+<link rel="icon" href="marca/app/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="marca/app/apple-touch-icon-180.png">
+<link rel="stylesheet" href="codigo/tokens.css">
+<link rel="stylesheet" href="codigo/scalator.css">
+<link rel="stylesheet" href="codigo/vendas.css">
+</head>
+<body>
+
+<!-- ============ Barra superior ============ -->
+<header class="ld-top">
+  <div class="ld-wrap ld-top-in">
+    <a href="#inicio" aria-label="Scalator, ir para o início"><img src="marca/svg/scalator-logo-negativo.svg" alt="Scalator"></a>
+    <nav class="ld-top-nav" aria-label="Seções desta página">
+      <a href="#prazo">O prazo</a>
+      <a href="#produto">O produto</a>
+      <a href="#regras">Regras aplicadas</a>
+      <a href="#planos">Planos</a>
+    </nav>
+    <a class="sc-btn sc-btn-ambar ld-top-cta" href="#planos">Ver planos</a>
+  </div>
+</header>
+
+<!-- ============ Herói ============ -->
+<section class="ld-band ld-band-noite" id="inicio">
+  <div class="ld-wrap ld-hero">
+    <div class="ld-hero-txt">
+      <p class="ld-hero-chip">
+        <svg class="sc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+        <span>EC 141/2026 &middot; 42 h e 2 folgas a partir de <span class="sc-num">16/12/2026</span></span>
+      </p>
+      <h1 class="ld-h1">Escalas sob <em>controle</em>.</h1>
+      <p class="ld-lead">O Scalator monta a escala da semana, mostra a cobertura de cada dia e aponta os riscos de jornada antes de você publicar. Interjornada curta, sexto dia seguido, intervalo que não fecha: você vê na tela, não no fechamento da folha.</p>
+      <div class="ld-hero-actions">
+        <a class="sc-btn sc-btn-primary ld-btn-lg" href="#planos">
+          Quero minha escala sob controle
+          <svg class="sc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+        <a class="sc-btn sc-btn-secondary" href="#regras">Ver as regras aplicadas</a>
+      </div>
+      <p class="ld-hero-price"><b class="sc-num" id="heroPreco">R$ 119,90</b> por mês, por empresa. Sem fidelidade.</p>
+      <ul class="ld-trust">
+        <li>
+          <svg class="sc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></svg>
+          Aplicativo web, sem instalar nada
+        </li>
+        <li>
+          <svg class="sc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></svg>
+          Limites de jornada já configurados
+        </li>
+        <li>
+          <svg class="sc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></svg>
+          Escala no celular para a equipe
+        </li>
+      </ul>
+    </div>
+
+    <div class="ld-panel">
+      <div class="ld-panel-head">
+        <strong>Grade da semana</strong>
+        <span>Loja Centro &middot; 20 turnos atribuídos</span>
+      </div>
+      <div class="ld-pgrid">
+        <b class="lbl">Semana 3</b><b>Seg</b><b>Ter</b><b>Qua</b><b>Qui</b><b>Sex</b><b>Sáb</b>
+        <span>Ana M.</span><i class="m">M</i><i class="m">M</i><i class="m">M</i><i class="m">M</i><i class="m">M</i><i class="f" aria-label="Folga"></i>
+        <span>Bruno S.</span><i class="t">T</i><i class="t">T</i><i class="f" aria-label="Folga"></i><i class="t">T</i><i class="t">T</i><i class="t">T</i>
+        <span>Carla R.</span><i class="n">N</i><i class="n">N</i><i class="n">N</i><i class="f" aria-label="Folga"></i><i class="n">N</i><i class="n">N</i>
+        <span>Diego L.</span><i class="f" aria-label="Folga"></i><i class="m">M</i><i class="m">M</i><i class="t">T</i><i class="m">M</i><i class="m">M</i>
+        <span>Cobertura</span><i>100%</i><i>100%</i><i class="g">83%</i><i>100%</i><i>100%</i><i>100%</i>
+      </div>
+      <div class="ld-legend">
+        <span><i style="background:var(--ambar-soft)"></i> Manhã</span>
+        <span><i style="background:var(--pinho-soft)"></i> Tarde</span>
+        <span><i style="background:var(--noite);box-shadow:inset 0 0 0 1px var(--line-strong)"></i> Noite</span>
+        <span><i style="background:repeating-linear-gradient(135deg,transparent 0 4px,rgba(255,255,255,.14) 4px 5px);box-shadow:inset 0 0 0 1px var(--noite)"></i> Folga</span>
+        <span><i style="background:repeating-linear-gradient(135deg,var(--ambar) 0 3px,var(--ambar-soft) 3px 6px)"></i> Lacuna</span>
+      </div>
+      <div class="ld-panel-note">
+        <svg class="sc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+        <p><b>Diego L. &mdash; intervalo de 10 h entre jornadas</b>Entre quinta e sexta. O mínimo usual entre jornadas é de 11 h. Confira a regra aplicável com o DP.</p>
+      </div>
+      <p class="sc-caption" style="margin:var(--space-3) 0 0;font-size:11px;line-height:16px;color:var(--on-noite-muted)">Dados de exemplo.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ O prazo ============ -->
+<section class="ld-band ld-band-sunken ld-sec" id="prazo">
+  <div class="ld-wrap">
+    <div class="ld-sec-head">
+      <p class="ld-eyebrow">O prazo</p>
+      <h2 class="ld-h2">Em <span class="sc-num">16 de dezembro de 2026</span>, a escala de boa parte da sua equipe deixa de fechar.</h2>
+      <p class="ld-lead" id="prazo-lead">A Emenda Constitucional 141/2026 reduz a jornada máxima para 42 horas semanais e garante duas folgas por semana. O limite cai para 40 horas em 16 de dezembro de 2027. Quem monta escala 6x1 hoje precisa redistribuir turnos, folgas e cobertura antes da virada.</p>
+    </div>
+    <div class="ld-cols ld-cols-3">
+      <article class="ld-card">
+        <div class="ld-card-icon">
+          <svg class="sc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M8 13h.01"/><path d="M12 13h.01"/><path d="M16 13h.01"/><path d="M8 17h.01"/><path d="M12 17h.01"/><path d="M16 17h.01"/></svg>
+        </div>
+        <h3 class="ld-h3">A segunda folga muda o mês inteiro</h3>
+        <p class="ld-p">Tirar um dia de trabalho de cada pessoa por semana abre buracos de cobertura onde antes não havia. Um ajuste em terça desmonta a sexta.</p>
+      </article>
+      <article class="ld-card">
+        <div class="ld-card-icon">
+          <svg class="sc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        </div>
+        <h3 class="ld-h3">Os limites de jornada continuam valendo</h3>
+        <p class="ld-p">Intervalo intrajornada, 11 horas entre jornadas, no máximo seis dias seguidos de trabalho e folga em domingo na periodicidade da atividade. Na planilha, nada disso avisa.</p>
+      </article>
+      <article class="ld-card">
+        <div class="ld-card-icon is-ambar">
+          <svg class="sc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5H3"/><path d="M12 19H3"/><path d="M14 3v4"/><path d="M16 17v4"/><path d="M21 12h-9"/><path d="M21 19h-5"/><path d="M21 5h-7"/><path d="M8 10v4"/><path d="M8 12H3"/></svg>
+        </div>
+        <h3 class="ld-h3">O custo aparece só na folha</h3>
+        <p class="ld-p">Sem ver as horas planejadas por pessoa antes de publicar, a hora extra e o adicional noturno viram surpresa no fechamento, quando já não há o que ajustar.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Como funciona ============ -->
+<section class="ld-band ld-sec">
+  <div class="ld-wrap">
+    <div class="ld-sec-head">
+      <p class="ld-eyebrow">Como funciona</p>
+      <h2 class="ld-h2">Do cadastro à escala publicada, em quatro etapas.</h2>
+    </div>
+    <div class="ld-steps">
+      <article class="ld-step">
+        <h3 class="ld-h3">Cadastre</h3>
+        <p class="ld-p">Colaboradores, setores e turnos-modelo. Os horários que sua operação já usa, com início, intervalo e fim.</p>
+      </article>
+      <article class="ld-step">
+        <h3 class="ld-h3">Ajuste os limites</h3>
+        <p class="ld-p">Jornada diária e semanal, interjornada, dias seguidos e folga em domingo. Os padrões já vêm preenchidos.</p>
+      </article>
+      <article class="ld-step">
+        <h3 class="ld-h3">Monte a semana</h3>
+        <p class="ld-p">Arraste o turno na grade. A cobertura por dia e as horas de cada pessoa recalculam na hora.</p>
+      </article>
+      <article class="ld-step">
+        <h3 class="ld-h3">Revise e publique</h3>
+        <p class="ld-p">Trate os pontos sinalizados, publique a escala e a equipe vê o próprio turno no celular.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ O produto ============ -->
+<section class="ld-band ld-band-surface ld-sec" id="produto">
+  <div class="ld-wrap">
+    <div class="ld-sec-head">
+      <p class="ld-eyebrow">O produto</p>
+      <h2 class="ld-h2">Cada tela responde a uma pergunta da operação.</h2>
+      <p class="ld-lead">Nada de painel genérico. O Scalator mostra se a semana está coberta, o que precisa de revisão e quantas horas cada pessoa já tem planejadas.</p>
+    </div>
+
+    <div class="ld-shots">
+      <article class="ld-shot">
+        <div class="ld-shot-txt">
+          <h3 class="ld-h3">A semana está coberta?</h3>
+          <p class="ld-p">A visão geral abre com dias cobertos, turnos atribuídos, horas planejadas e os pontos para revisar. A cobertura aparece hora a hora, com a lacuna hachurada em âmbar.</p>
+          <ul class="ld-bullets">
+            <li><svg class="sc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></svg><span><b>Cobertura por dia</b> com a faixa de horário em que falta gente</span></li>
+            <li><svg class="sc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></svg><span><b>Horas planejadas</b> por pessoa e no total, com algarismos comparáveis</span></li>
+            <li><svg class="sc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></svg><span><b>Alertas de escala</b> contados no menu, para você saber quanto falta revisar</span></li>
+          </ul>
+        </div>
+        <figure><img src="img/visao-geral.png" alt="Tela de visão geral do Scalator: cartões com dias cobertos, turnos atribuídos, horas planejadas e alertas, acima da cobertura por dia da semana." width="1280" loading="lazy"></figure>
+      </article>
+
+      <article class="ld-shot is-flip">
+        <div class="ld-shot-txt">
+          <h3 class="ld-h3">Quem trabalha em cada horário?</h3>
+          <p class="ld-p">A grade da semana põe pessoas nas linhas e dias nas colunas, com o turno em pílulas de cor. Manhã, tarde, noite e folga se distinguem por cor e por forma, então a leitura não depende de enxergar bem a cor.</p>
+          <ul class="ld-bullets">
+            <li><svg class="sc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></svg><span>Total de horas por pessoa <b>na própria linha</b></span></li>
+            <li><svg class="sc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></svg><span>Visão por <b>semana ou por mês</b>, com navegação entre semanas</span></li>
+            <li><svg class="sc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></svg><span>Tema claro e <b>tema escuro</b>, para quem monta escala de madrugada</span></li>
+          </ul>
+        </div>
+        <figure><img src="img/escala-semanal.png" alt="Grade semanal do Scalator: colaboradores nas linhas, dias nas colunas e turnos em pílulas de manhã, tarde, noite e folga, com o total de horas de cada pessoa." width="1280" loading="lazy"></figure>
+      </article>
+
+      <article class="ld-shot">
+        <div class="ld-shot-txt">
+          <h3 class="ld-h3">O que o turno novo quebra?</h3>
+          <p class="ld-p">Ao editar um turno, o Scalator calcula na hora o efeito sobre a jornada e a interjornada da pessoa. O aviso diz o fato e o próximo passo, sem veredito: aponta o risco e deixa a decisão com o DP.</p>
+          <ul class="ld-bullets">
+            <li><svg class="sc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></svg><span>Aviso de <b>interjornada curta</b> no momento da edição</span></li>
+            <li><svg class="sc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></svg><span>Turnos-modelo prontos: <b>08:00&ndash;16:24</b>, <b>10:00&ndash;18:00</b>, <b>22:00&ndash;06:00</b></span></li>
+            <li><svg class="sc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></svg><span>Cada alerta com <b>ícone e palavra</b>, nunca só a cor</span></li>
+          </ul>
+        </div>
+        <figure><img src="img/escala-editar-turno.png" alt="Painel de edição de turno do Scalator, com início, intervalo e fim, e um alerta de intervalo de 10 horas entre jornadas." width="1280" loading="lazy"></figure>
+      </article>
+
+      <article class="ld-shot is-flip">
+        <div class="ld-shot-txt">
+          <h3 class="ld-h3">E a equipe, como fica sabendo?</h3>
+          <p class="ld-p">Publicada a escala, cada pessoa abre &ldquo;Minha escala&rdquo; no celular e vê os próprios turnos da semana. O gestor acompanha cobertura e alertas pelo telefone, sem abrir o computador.</p>
+          <ul class="ld-bullets">
+            <li><svg class="sc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></svg><span>Uma escala publicada, <b>uma versão para todos</b></span></li>
+            <li><svg class="sc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></svg><span>Fim do print de planilha no grupo do WhatsApp</span></li>
+            <li><svg class="sc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></svg><span>Mesma marca e mesma leitura no computador e no telefone</span></li>
+          </ul>
+        </div>
+        <figure><img src="img/celular.png" alt="Scalator no celular: visão geral do gestor e a tela Minha escala do colaborador, com os turnos da semana." width="900" loading="lazy"></figure>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Chamada no meio da página ============ -->
+<section class="ld-band ld-ctaband">
+  <div class="ld-wrap ld-ctaband-in">
+    <h2 class="ld-h2">Monte a escala de dezembro antes que ela te monte.</h2>
+    <p>Faltam poucos dias para as 42 horas e a segunda folga. Comece hoje com a sua equipe de verdade e veja a cobertura da primeira semana ainda nesta tarde.</p>
+    <a class="sc-btn sc-btn-primary ld-btn-lg" href="#planos">
+      Assinar o Scalator
+      <svg class="sc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+    </a>
+    <p class="ld-ctaband-price"><span class="sc-num" id="ctabandPreco">R$ 119,90</span> por mês, por empresa. Sem fidelidade.</p>
+  </div>
+</section>
+
+<!-- ============ Recursos ============ -->
+<section class="ld-band ld-sec">
+  <div class="ld-wrap">
+    <div class="ld-sec-head">
+      <p class="ld-eyebrow">O que vem dentro</p>
+      <h2 class="ld-h2">Tudo o que a escala precisa, sem o que ela não precisa.</h2>
+    </div>
+    <div class="ld-cols ld-cols-3">
+      <article class="ld-card">
+        <div class="ld-card-icon"><svg class="sc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg></div>
+        <h3 class="ld-h3">Cadastros</h3>
+        <p class="ld-p">Colaboradores, setores e turnos-modelo. Cadastre o horário uma vez e reaproveite na grade a semana toda.</p>
+      </article>
+      <article class="ld-card">
+        <div class="ld-card-icon"><svg class="sc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M8 13h.01"/><path d="M12 13h.01"/><path d="M16 13h.01"/></svg></div>
+        <h3 class="ld-h3">Grade da semana e do mês</h3>
+        <p class="ld-p">Monte por semana para ajustar o detalhe e olhe o mês para conferir folgas, domingos e sequências longas.</p>
+      </article>
+      <article class="ld-card">
+        <div class="ld-card-icon is-ambar"><svg class="sc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></div>
+        <h3 class="ld-h3">Alertas de jornada</h3>
+        <p class="ld-p">Interjornada, intervalo, dias seguidos e horas acima do limite. Cada aviso traz o fato, o período e o que conferir.</p>
+      </article>
+      <article class="ld-card">
+        <div class="ld-card-icon"><svg class="sc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5H3"/><path d="M12 19H3"/><path d="M14 3v4"/><path d="M16 17v4"/><path d="M21 12h-9"/><path d="M21 19h-5"/><path d="M21 5h-7"/><path d="M8 10v4"/><path d="M8 12H3"/></svg></div>
+        <h3 class="ld-h3">Limites configuráveis</h3>
+        <p class="ld-p">Os padrões legais vêm preenchidos e você ajusta o que o acordo ou a convenção coletiva da sua categoria mudar.</p>
+      </article>
+      <article class="ld-card">
+        <div class="ld-card-icon"><svg class="sc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg></div>
+        <h3 class="ld-h3">Escala para enviar</h3>
+        <p class="ld-p">Exporte a escala publicada para arquivar, levar ao DP ou imprimir para o quadro da loja.</p>
+      </article>
+      <article class="ld-card">
+        <div class="ld-card-icon"><svg class="sc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+        <h3 class="ld-h3">Área protegida por empresa</h3>
+        <p class="ld-p">Cada empresa tem o seu espaço, com acesso por conta autorizada. Os cenários ficam salvos para você retomar depois.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Regras aplicadas ============ -->
+<section class="ld-band ld-band-sunken ld-sec" id="regras">
+  <div class="ld-wrap">
+    <div class="ld-sec-head">
+      <p class="ld-eyebrow">Regras e limites</p>
+      <h2 class="ld-h2">A legislação que o Scalator usa para sinalizar.</h2>
+      <p class="ld-lead">Os limites abaixo já vêm preenchidos na tela de regras, cada um com a referência ao lado. São valores padrão: você ajusta o que o seu acordo ou a sua convenção coletiva determinar.</p>
+    </div>
+    <ul class="ld-rules">
+      <li class="ld-rule">
+        <svg class="sc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+        <p><strong>Jornada semanal de 42 h e duas folgas.</strong> A partir de 16 de dezembro de 2026, com o limite caindo para 40 h em 16 de dezembro de 2027.
+        <span class="ld-rule-ref">EC 141/2026 &middot; Constituição, art. 7º, XIII</span></p>
+      </li>
+      <li class="ld-rule">
+        <svg class="sc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+        <p><strong>Jornada diária e compensação.</strong> Duração normal do trabalho e as condições para prorrogar a jornada ou compensar horas.
+        <span class="ld-rule-ref">CLT, arts. 58 e 59</span></p>
+      </li>
+      <li class="ld-rule">
+        <svg class="sc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+        <p><strong>Intervalo de 11 h entre duas jornadas.</strong> O turno da noite que termina de manhã é o caso que mais aparece na grade.
+        <span class="ld-rule-ref">CLT, art. 66</span></p>
+      </li>
+      <li class="ld-rule">
+        <svg class="sc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+        <p><strong>Repouso semanal e domingo.</strong> Descanso semanal de 24 h e a periodicidade da folga em domingo conforme a atividade.
+        <span class="ld-rule-ref">CLT, art. 67 &middot; Lei 10.101/2000, art. 6º</span></p>
+      </li>
+      <li class="ld-rule">
+        <svg class="sc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+        <p><strong>Intervalo para refeição e descanso.</strong> O intervalo intrajornada conforme a duração do turno, considerado no cálculo das horas.
+        <span class="ld-rule-ref">CLT, art. 71</span></p>
+      </li>
+      <li class="ld-rule">
+        <svg class="sc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+        <p><strong>Trabalho noturno.</strong> Hora noturna reduzida e adicional, que mudam a conta de horas do turno da noite.
+        <span class="ld-rule-ref">CLT, art. 73</span></p>
+      </li>
+    </ul>
+    <div class="sc-notice" style="margin-top:var(--space-5)">
+      <svg class="sc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+      <div>
+        <p class="sc-notice-title">O Scalator sinaliza riscos de jornada. Não afirma conformidade.</p>
+        <p class="sc-notice-text">Os valores acima são padrões de exemplo e acordos ou convenções coletivas podem alterá-los. Quem decide é o DP ou o jurídico: valide a regra aplicável à sua categoria antes de publicar a escala.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Para quem ============ -->
+<section class="ld-band ld-sec">
+  <div class="ld-wrap">
+    <div class="ld-sec-head">
+      <p class="ld-eyebrow">Para quem é</p>
+      <h2 class="ld-h2">Feito para quem monta escala e precisa acertar.</h2>
+    </div>
+    <div class="ld-cols ld-cols-3">
+      <article class="ld-card">
+        <h3 class="ld-h3">Varejo, serviços e operação com turno</h3>
+        <p class="ld-p">Loja, restaurante, farmácia, posto, clínica, portaria: qualquer operação que abre todo dia e fecha a escala toda semana.</p>
+      </article>
+      <article class="ld-card">
+        <h3 class="ld-h3">Gestores e encarregados</h3>
+        <p class="ld-p">Quem monta a grade na prática, troca turno de última hora e precisa ver na hora o que o remanejamento quebrou.</p>
+      </article>
+      <article class="ld-card">
+        <h3 class="ld-h3">RH, DP e escritórios contábeis</h3>
+        <p class="ld-p">Quem revisa a escala antes de publicar, orienta o cliente na transição e precisa de registro do que foi planejado.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Planos ============ -->
+<section class="ld-band ld-band-noite ld-sec" id="planos">
+  <div class="ld-wrap">
+    <div class="ld-sec-head">
+      <p class="ld-eyebrow">Planos</p>
+      <h2 class="ld-h2">Assinatura mensal por empresa.</h2>
+      <p class="ld-lead">Uma assinatura por empresa, cobrada por mês. Sem instalação, sem contrato de fidelidade.</p>
+    </div>
+
+    <div class="ld-offer">
+      <div class="ld-offer-list">
+        <h3 class="ld-h3">O que entra na assinatura</h3>
+        <ul>
+          <li><svg class="sc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></svg><span>Acesso ao aplicativo web, sem instalar nada</span></li>
+          <li><svg class="sc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></svg><span>Cadastro de colaboradores, setores e turnos-modelo</span></li>
+          <li><svg class="sc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></svg><span>Grade da semana e do mês, com total de horas por pessoa</span></li>
+          <li><svg class="sc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></svg><span>Cobertura por dia e alertas de jornada</span></li>
+          <li><svg class="sc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></svg><span>Limites de jornada já configurados e ajustáveis</span></li>
+          <li><svg class="sc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></svg><span>Escala publicada no celular de cada colaborador</span></li>
+          <li><svg class="sc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></svg><span>Exportação da escala para arquivar ou imprimir</span></li>
+          <li><svg class="sc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></svg><span>Área protegida por empresa, com os cenários salvos</span></li>
+          <li><svg class="sc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></svg><span>Atualizações do produto e suporte por e-mail em <b>contato@grupomse.com</b></span></li>
+        </ul>
+      </div>
+
+      <div class="ld-offer-card">
+        <p class="sc-overline">Assinatura mensal</p>
+        <p class="ld-price">
+          <b id="precoAgora">R$ 119,90</b><span>/mês</span>
+        </p>
+        <ul class="ld-offer-cond">
+          <li>Cobrança mensal, por empresa</li>
+          <li>Sem instalação e sem fidelidade</li>
+          <li>Cancele quando quiser</li>
+        </ul>
+
+        <a class="sc-btn sc-btn-primary ld-btn-lg" id="btnAssinar" href="mailto:contato@grupomse.com?subject=Assinatura%20do%20Scalator">
+          <span>Assinar por <span class="sc-num" id="btnPreco">R$ 119,90</span>/mês</span>
+          <svg class="sc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+        <p class="ld-offer-mail">Ou escreva para <a href="mailto:contato@grupomse.com">contato@grupomse.com</a></p>
+        <p class="ld-offer-foot" id="contato"><span class="ld-tbd" style="font-size:12px">Preencher: link de contratação, forma de pagamento e política de cancelamento.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Perguntas ============ -->
+<section class="ld-band ld-band-surface ld-sec">
+  <div class="ld-wrap">
+    <div class="ld-sec-head">
+      <p class="ld-eyebrow">Perguntas</p>
+      <h2 class="ld-h2">O que costumam perguntar antes de assinar.</h2>
+    </div>
+    <div class="ld-faq">
+      <details open>
+        <summary>Preciso instalar algum programa?</summary>
+        <div class="ld-ans"><p>Não. O Scalator é um aplicativo web: você entra pelo navegador, no computador ou no celular. Não há instalação, atualização nem arquivo para guardar na máquina.</p></div>
+      </details>
+      <details>
+        <summary>O Scalator garante que minha escala está legal?</summary>
+        <div class="ld-ans"><p>Não, e essa é uma escolha de projeto. O Scalator sinaliza riscos de jornada com o fato e o próximo passo, nunca com um veredito de legal ou ilegal. A decisão é do DP ou do jurídico, que conhece o acordo e a convenção coletiva da sua categoria.</p></div>
+      </details>
+      <details>
+        <summary>Dá para ajustar os limites à minha convenção coletiva?</summary>
+        <div class="ld-ans"><p>Sim. Os valores legais já vêm preenchidos na tela de regras e limites, com a referência ao lado de cada um. Onde o seu acordo ou a sua convenção determinar outro número, você troca o valor e o Scalator passa a sinalizar por ele.</p></div>
+      </details>
+      <details>
+        <summary>Já estou na 6x1. Como faço a transição para as duas folgas?</summary>
+        <div class="ld-ans"><p>Você cadastra a equipe e os turnos que já usa, monta a semana na grade e acompanha a cobertura por dia enquanto redistribui as folgas. Como as horas de cada pessoa recalculam na hora, você vê onde falta gente antes de publicar, e não depois.</p></div>
+      </details>
+      <details>
+        <summary>A equipe precisa de conta para ver a escala?</summary>
+        <div class="ld-ans"><p>A escala publicada aparece em &ldquo;Minha escala&rdquo; no celular de cada colaborador, com os turnos da semana. O gestor acompanha cobertura e alertas pela mesma área, no telefone.</p></div>
+      </details>
+      <details>
+        <summary>Meus dados ficam guardados onde?</summary>
+        <div class="ld-ans"><p>Em uma área protegida por empresa, com acesso por conta autorizada. Os cenários ficam salvos para você retomar o trabalho depois, sem recomeçar a escala do zero a cada semana.</p></div>
+      </details>
+      <details>
+        <summary>Quem faz o Scalator?</summary>
+        <div class="ld-ans"><p>A Triad Solutions. O Scalator é o produto de escala de turnos da casa, desenhado para operações que abrem todos os dias e fecham a grade toda semana.</p></div>
+      </details>
+      <details>
+        <summary>Como falo com o suporte?</summary>
+        <div class="ld-ans"><p>Por e-mail, em <a href="mailto:contato@grupomse.com">contato@grupomse.com</a>. Serve tanto para dúvida de uso quanto para contratar, pedir ajuste de plano ou cancelar.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Rodapé ============ -->
+<footer class="ld-foot">
+  <div class="ld-wrap ld-foot-in">
+    <div>
+      <img src="marca/svg/scalator-logo-negativo.svg" alt="Scalator">
+      <p class="ld-foot-endorse">por Triad Solutions</p>
+      <p>Clareza para quem monta, previsibilidade para quem trabalha.</p>
+      <p><a href="https://scalator.triad.app.br/app/">Entrar no Scalator</a></p>
+      <p><strong>Suporte e contratação</strong><br><a href="mailto:contato@grupomse.com">contato@grupomse.com</a></p>
+    </div>
+    <div>
+      <p><strong>O que o Scalator faz</strong></p>
+      <p>Monta a escala da semana, mostra a cobertura de cada dia e sinaliza riscos de jornada antes da publicação.</p>
+      <p><strong>O que o Scalator não faz</strong></p>
+      <p>Não atesta conformidade trabalhista, não substitui análise de contador ou advogado e não dispensa a conferência do acordo ou da convenção coletiva aplicável à sua categoria.</p>
+    </div>
+  </div>
+  <div class="ld-wrap ld-foot-legal">
+    <p>As referências legais citadas nesta página (EC 141/2026; Constituição, art. 7º, XIII; CLT, arts. 58, 59, 66, 67, 71 e 73; Lei 10.101/2000, art. 6º) são valores padrão de exemplo. Acordos e convenções coletivas podem alterá-los.</p>
+  </div>
+</footer>
+
+<!-- ============ Barra fixa de compra ============ -->
+<div class="ld-sticky" id="barraCompra" aria-hidden="true">
+  <div class="ld-sticky-inner">
+    <span class="ld-sticky-txt">
+      <b class="sc-num" id="barraPreco">R$ 119,90</b>
+      <span>por mês, por empresa</span>
+    </span>
+    <a class="sc-btn sc-btn-primary ld-btn-lg" href="#planos" tabindex="-1" id="barraBtn">
+      Assinar
+      <svg class="sc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+    </a>
+  </div>
+</div>
+
+<script>
+// Enriquece o texto do prazo com os dias restantes, sem depender de JS para a página ler bem.
+(function () {
+  var lead = document.getElementById('prazo-lead');
+  if (!lead) return;
+  var alvo = new Date(2026, 11, 16); // 16/12/2026
+  var hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+  var dias = Math.round((alvo - hoje) / 86400000);
+  if (dias <= 0 || dias > 400) return;
+  var p = document.createElement('p');
+  p.className = 'ld-lead';
+  p.style.marginTop = 'var(--space-3)';
+  p.style.color = 'var(--ambar-ink)';
+  p.style.fontWeight = '600';
+  p.textContent = dias === 1 ? 'Falta 1 dia para a virada.' : 'Faltam ' + dias + ' dias para a virada.';
+  lead.insertAdjacentElement('afterend', p);
+})();
+
+
+// Barra fixa de compra: some enquanto o herói ou o bloco de oferta estão na tela,
+// porque nesses dois pontos o CTA já está visível.
+(function () {
+  var barra = document.getElementById('barraCompra');
+  var btn = document.getElementById('barraBtn');
+  var heroi = document.getElementById('inicio');
+  var oferta = document.getElementById('planos');
+  if (!barra || !heroi || !oferta || !('IntersectionObserver' in window)) return;
+
+  var naTela = new WeakMap();
+  function atualizar() {
+    var mostrar = !naTela.get(heroi) && !naTela.get(oferta);
+    barra.classList.toggle('is-on', mostrar);
+    barra.setAttribute('aria-hidden', mostrar ? 'false' : 'true');
+    // Escondida, a barra sai da ordem de tabulação.
+    btn.tabIndex = mostrar ? 0 : -1;
+  }
+
+  var obs = new IntersectionObserver(function (entradas) {
+    entradas.forEach(function (e) { naTela.set(e.target, e.isIntersecting); });
+    atualizar();
+  }, { threshold: 0 });
+
+  obs.observe(heroi);
+  obs.observe(oferta);
+  atualizar();
+})();
+</script>
+
+</body>
+</html>

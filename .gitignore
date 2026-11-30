@@ -1,0 +1,5 @@
+.vercel
+.env*
+
+# O kit original (11 MB). Os arquivos usados ja estao em codigo/, fontes/, marca/ e img/.
+_kit/
