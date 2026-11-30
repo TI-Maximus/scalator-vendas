@@ -49,16 +49,32 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .ld-hero-chip .sc-icon { width: 15px; height: 15px; color: var(--ambar); }
 .ld-hero em { font-style: normal; color: var(--menta); }
 .ld-hero-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: clamp(28px, 3.5vw, 36px); }
-/* ---------- Ênfase nos CTAs de compra ---------- */
-.ld-btn-lg { height: 54px; padding: 0 var(--space-8); font-size: 16px; font-weight: 700; gap: var(--space-3); }
-.ld-btn-lg .sc-icon { width: 18px; height: 18px; }
-/* O botão de compra é o único elemento da página com elevação própria. */
-.sc-btn-primary.ld-btn-lg { box-shadow: 0 2px 4px rgba(11, 107, 88, .22), 0 12px 28px -10px rgba(11, 107, 88, .6); transition: background-color .15s ease, transform .15s ease, box-shadow .15s ease; }
-.sc-btn-primary.ld-btn-lg:hover { transform: translateY(-1px); box-shadow: 0 3px 6px rgba(11, 107, 88, .26), 0 16px 34px -10px rgba(11, 107, 88, .66); }
-.sc-btn-primary.ld-btn-lg:active { transform: none; }
-.sc-btn-ambar.ld-top-cta { font-weight: 700; box-shadow: 0 1px 2px rgba(20, 32, 27, .2); }
-@media (prefers-reduced-motion: reduce) { .sc-btn-primary.ld-btn-lg:hover { transform: none; } }
-@media (max-width: 420px) { .ld-btn-lg { width: 100%; padding: 0 var(--space-5); } }
+/* ---------- Ênfase nos CTAs de compra ----------
+   Âmbar é a cor de maior contraste do kit e funciona nas quatro superfícies
+   onde os CTAs aparecem: noite, paper, pinho-soft e surface. */
+.ld-btn-lg { height: 58px; padding: 0 var(--space-8); font-size: 17px; font-weight: 700; gap: var(--space-3); border-radius: var(--radius-lg); letter-spacing: -.01em; }
+.ld-btn-lg .sc-icon { width: 19px; height: 19px; }
+
+/* Os botões de compra são os únicos elementos da página com elevação e brilho próprios. */
+.sc-btn-ambar.ld-btn-lg {
+  background: linear-gradient(180deg, #f8bd60 0%, var(--ambar) 100%);
+  box-shadow: 0 2px 4px rgba(135, 84, 0, .28), 0 14px 32px -10px rgba(240, 166, 58, .85), inset 0 1px 0 rgba(255, 255, 255, .45);
+  transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
+}
+.sc-btn-ambar.ld-btn-lg:hover { filter: brightness(1.07); transform: translateY(-2px); box-shadow: 0 4px 8px rgba(135, 84, 0, .3), 0 20px 42px -10px rgba(240, 166, 58, .95), inset 0 1px 0 rgba(255, 255, 255, .5); }
+.sc-btn-ambar.ld-btn-lg:active { transform: translateY(0); }
+.sc-btn-ambar.ld-top-cta { font-weight: 700; box-shadow: 0 1px 3px rgba(20, 32, 27, .28), 0 0 0 1px rgba(240, 166, 58, .35); }
+
+/* Anel que chama o olho no CTA do herói. Três pulsos e para. */
+@keyframes ld-anel { from { box-shadow: 0 2px 4px rgba(135,84,0,.28), 0 14px 32px -10px rgba(240,166,58,.85), inset 0 1px 0 rgba(255,255,255,.45), 0 0 0 0 rgba(240,166,58,.55); }
+                     to   { box-shadow: 0 2px 4px rgba(135,84,0,.28), 0 14px 32px -10px rgba(240,166,58,.85), inset 0 1px 0 rgba(255,255,255,.45), 0 0 0 16px rgba(240,166,58,0); } }
+.ld-hero-actions .sc-btn-ambar { animation: ld-anel 1.8s ease-out 3; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sc-btn-ambar.ld-btn-lg:hover { transform: none; }
+  .ld-hero-actions .sc-btn-ambar { animation: none; }
+}
+@media (max-width: 420px) { .ld-btn-lg { width: 100%; padding: 0 var(--space-5); font-size: 16px; } }
 
 /* Faixa de chamada no meio da página */
 .ld-ctaband { background: var(--pinho-soft); }
@@ -69,14 +85,14 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 
 /* Barra fixa de compra */
 .ld-sticky { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: flex; align-items: center; gap: var(--space-4);
-  background: var(--surface); border-top: 1px solid var(--line); box-shadow: 0 -6px 24px -8px rgba(20, 32, 27, .22);
+  background: var(--noite); color: var(--on-noite); border-top: 2px solid var(--ambar); box-shadow: 0 -8px 32px -8px rgba(20, 32, 27, .4);
   padding-top: var(--space-3); padding-bottom: calc(var(--space-3) + env(safe-area-inset-bottom, 0px));
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
   transform: translateY(130%); transition: transform .2s ease; }
 .ld-sticky.is-on { transform: none; }
 .ld-sticky-txt { min-width: 0; display: flex; flex-direction: column; }
-.ld-sticky-txt b { font: 650 19px/24px var(--font-display); font-variant-numeric: tabular-nums; color: var(--ink); white-space: nowrap; }
-.ld-sticky-txt span { font-size: 12px; line-height: 16px; color: var(--ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ld-sticky-txt b { font: 700 22px/26px var(--font-display); font-variant-numeric: tabular-nums; color: var(--on-noite); white-space: nowrap; letter-spacing: -.02em; }
+.ld-sticky-txt span { font-size: 12px; line-height: 16px; color: var(--on-noite-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ld-sticky .sc-btn { margin-left: auto; flex: none; }
 .ld-sticky-inner { display: flex; align-items: center; gap: var(--space-4); width: 100%; max-width: 1120px; margin: 0 auto; }
 @media (max-width: 420px) { .ld-sticky .ld-btn-lg { width: auto; padding: 0 var(--space-5); } .ld-sticky-txt b { font-size: 17px; } }

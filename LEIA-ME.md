@@ -64,11 +64,21 @@ botão de assinar, numa pergunta do FAQ e no rodapé. Para trocar, procure por `
 - **Tema claro travado.** O `<html>` leva `data-theme="light"`, então a página não segue o tema
   escuro do sistema. As faixas escuras que restam (herói, oferta, rodapé) são a cor **noite** da
   marca, não o tema escuro — por isso continuam escuras de propósito.
-- **Cinco pontos de compra**, em ordem de ênfase: botão âmbar no topo fixo, CTA grande no herói,
-  faixa de chamada no meio da página (depois dos prints do produto), o botão do bloco de oferta
-  (que mostra o preço) e a barra fixa no rodapé da tela. A barra some enquanto o herói ou o bloco
-  de oferta estão visíveis, porque ali o CTA já está na tela, e sai da ordem de tabulação quando
-  escondida.
+- **Cinco pontos de compra**, todos em âmbar: botão no topo fixo, CTA grande no herói, faixa de
+  chamada no meio da página (depois dos prints do produto), o botão do bloco de oferta (que mostra
+  o preço) e a barra fixa no rodapé da tela. A barra some enquanto o herói ou o bloco de oferta
+  estão visíveis, porque ali o CTA já está na tela, e sai da ordem de tabulação quando escondida.
+- **Âmbar é a cor de comprar nesta página**, não o pinho. É a cor de maior contraste do kit e
+  funciona nas quatro superfícies onde os CTAs caem: noite, paper, pinho-soft e surface. O texto é
+  `--on-ambar` (#14201B), que dá 8,2:1 sobre o âmbar — bem acima do mínimo AA.
+  **Ressalva:** no produto, âmbar significa atenção (lacuna de cobertura, alerta de jornada), e o
+  painel do herói usa âmbar nesse sentido. Na landing a cor tem dois papéis ao mesmo tempo. Eles se
+  distinguem pela forma — alerta é hachura e ícone pequeno, botão é pílula sólida e grande — mas se
+  isso incomodar, é trocar `sc-btn-ambar` por `sc-btn-primary` nos cinco CTAs.
+- **O CTA do herói pulsa três vezes** ao carregar (anel âmbar) e para. Desligado em
+  `prefers-reduced-motion`.
+- **A barra fixa é noite com borda âmbar**, não branca: branca sobre as faixas claras da página ela
+  sumia.
 - **O preço aparece em cinco lugares** (herói, faixa do meio, bloco de oferta, botão de assinar e
   barra fixa) e cada um tem id próprio: `heroPreco`, `ctabandPreco`, `precoAgora`, `btnPreco` e
   `barraPreco`. Ao mudar o valor, troque os cinco.
