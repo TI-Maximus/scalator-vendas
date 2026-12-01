@@ -12,6 +12,12 @@
 <link rel="stylesheet" href="codigo/tokens.css">
 <link rel="stylesheet" href="codigo/scalator.css">
 <link rel="stylesheet" href="codigo/vendas.css">
+<link rel="stylesheet" href="codigo/animacoes.css">
+<script>
+// Marca o <html> antes da primeira pintura: sem isto o conteudo aparece e
+// depois some para animar. Sem JS a classe nunca entra e nada fica escondido.
+document.documentElement.classList.add('js-anim');
+</script>
 </head>
 <body>
 
@@ -489,7 +495,16 @@
   p.style.marginTop = 'var(--space-3)';
   p.style.color = 'var(--ambar-ink)';
   p.style.fontWeight = '600';
-  p.textContent = dias === 1 ? 'Falta 1 dia para a virada.' : 'Faltam ' + dias + ' dias para a virada.';
+  if (dias === 1) {
+    p.textContent = 'Falta 1 dia para a virada.';
+  } else {
+    // O numero sai num span proprio para o contador poder anima-lo.
+    var n = document.createElement('span');
+    n.className = 'mo-contador';
+    n.setAttribute('data-mo-contador', String(dias));
+    n.textContent = String(dias);
+    p.append('Faltam ', n, ' dias para a virada.');
+  }
   lead.insertAdjacentElement('afterend', p);
 })();
 
@@ -522,6 +537,7 @@
   atualizar();
 })();
 </script>
+<script src="codigo/animacoes.js" defer></script>
 
 </body>
 </html>

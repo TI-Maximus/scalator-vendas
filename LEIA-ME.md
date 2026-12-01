@@ -12,6 +12,8 @@ com a copy e a identidade visual do Scalator.
 | `codigo/tokens.css` | Do kit, sem alteração |
 | `codigo/scalator.css` | Do kit, sem alteração |
 | `codigo/vendas.css` | **Escrito aqui.** Camada da landing, prefixo `ld-` |
+| `codigo/animacoes.css` | **Escrito aqui.** Camada de movimento, prefixo `mo-` |
+| `codigo/animacoes.js` | **Escrito aqui.** Motor de revelação, contadores e topo |
 | `fontes/` | Bricolage Grotesque e Instrument Sans, do kit |
 | `marca/` | Logos SVG e favicon, do kit |
 | `img/` | Prints das telas, dos mockups do kit |
@@ -87,6 +89,43 @@ botão de assinar, numa pergunta do FAQ e no rodapé. Para trocar, procure por `
   conformidade nem ilegalidade — isso está dito na seção de regras, no FAQ e no rodapé.
 - **Azul não entra.** O brand do Scalator é pinho (`#0B6B58`) + âmbar + noite, não o Brand 2026 da
   Máximus.
+
+## Movimento
+
+Arquétipo **Corporate**: 160 / 280 / 520 ms, curva única `cubic-bezier(.2,0,0,1)`, overshoot zero.
+Escolhido porque a marca diz "clareza antes de enfeite" e o produto sinaliza risco trabalhista —
+salto e elástico fariam a ferramenta parecer brinquedo. Entrada padrão: sobe 16 px e aparece.
+
+O que anima:
+
+1. **Herói** — selo, título, texto, botões, preço e selos entram escalonados; o painel vem da direita.
+2. **A grade da semana se monta sozinha** — é a micro-história do produto. As pílulas entram em onda
+   diagonal (coluna manda, linha atrasa), a cobertura fecha, a lacuna âmbar chega e pulsa duas
+   vezes, e o alerta de interjornada sobe por último.
+3. **Revelação por rolagem** em cabeçalhos, cards, regras, passos, prints, FAQ e rodapé.
+4. **Contador** — "Faltam N dias para a virada" conta de 0 até N ao entrar na tela.
+5. **Passos numerados** — a régua pinho é desenhada da esquerda antes do texto subir.
+6. **Prints** — a sombra chega 160 ms depois da imagem (follow-through).
+7. **Micro-interações** — card levanta e troca a borda para pinho, ícone gira 3°, print dá zoom de
+   2%, link do topo ganha sublinhado que corre, botão afunda no clique, FAQ abre deslizando.
+8. **Topo encolhe** de 64 para 56 px e ganha sombra depois de 40 px de rolagem.
+
+Três garantias, todas testadas:
+
+- **Sem JS a página aparece inteira.** O que esconde é `.js-anim`, e essa classe entra no `<html>`
+  por um script no `<head>`. Sem JS ela nunca entra.
+- **`prefers-reduced-motion` desliga tudo**, no CSS e no JS. O JS nem registra o observer.
+- **Trava de segurança**: se o observer falhar, tudo é revelado em 4 s.
+
+Só `transform` e `opacity` — as duas propriedades que a GPU compõe sem recalcular layout. Importa
+em máquina fraca, que é o caso de boa parte dos balcões onde a escala é montada.
+
+**Cuidado ao mexer:** as entradas laterais deslocam o elemento para fora da faixa antes de pousar.
+`.ld-band`, `.ld-ctaband` e `.ld-foot` levam `overflow-x: clip` por causa disso. Tem que ser `clip`
+e não `hidden`: `hidden` cria contexto de rolagem e quebra o `position: sticky` do topo.
+
+A lista de seletores em `animacoes.css` e a de `animacoes.js` **têm que bater**. Se divergirem, um
+elemento fica escondido sem ninguém para revelá-lo (até a trava de 4 s).
 
 ## Base legal citada
 

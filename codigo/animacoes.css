@@ -1,0 +1,215 @@
+/* Scalator — camada de movimento. Carregue depois de vendas.css. Prefixo: mo-
+ *
+ * Personalidade: Corporate. A marca diz "clareza antes de enfeite" e o produto
+ * sinaliza risco trabalhista — então nada de salto, elástico ou exagero.
+ * Duração 160/280/520 ms, curva única, overshoot zero.
+ *
+ * Identidade de movimento:
+ *   --mo-ease    assinatura, 80% dos casos
+ *   --mo-enfase  entradas (desacelera forte, pousa macio)
+ *   --mo-saida   saídas (acelera e some)
+ * Entrada padrão: sobe 16px + aparece.
+ *
+ * Só transform e opacity, em todos os casos: são as duas propriedades que a GPU
+ * compõe sem recalcular layout. Importa em máquina fraca.
+ */
+
+:root {
+  --mo-rapido: 160ms;
+  --mo-padrao: 280ms;
+  --mo-lento: 520ms;
+  --mo-ease: cubic-bezier(.2, 0, 0, 1);
+  --mo-enfase: cubic-bezier(.05, .7, .1, 1);
+  --mo-saida: cubic-bezier(.3, 0, 1, 1);
+  --mo-passo: 70ms; /* intervalo do escalonamento */
+}
+
+/* ---------------------------------------------------------------
+   Base da revelação
+   A classe .js-anim entra no <html> por script no <head>. Sem JS ela
+   nunca entra, nada fica escondido e a página é a de sempre.
+   A LISTA DE SELETORES ABAIXO TEM QUE BATER COM A DE animacoes.js.
+   --------------------------------------------------------------- */
+.js-anim [data-mo],
+.js-anim .ld-sec-head > *,
+.js-anim .ld-card,
+.js-anim .ld-step,
+.js-anim .ld-shot > *,
+.js-anim .ld-rule,
+.js-anim .ld-offer-list li,
+.js-anim .ld-offer-card,
+.js-anim .ld-ctaband-in > *,
+.js-anim .ld-faq details,
+.js-anim .ld-foot-in > * {
+  opacity: 0;
+  transform: translateY(16px);
+  will-change: opacity, transform;
+}
+
+/* As entradas laterais deslocam o elemento para fora da faixa antes de pousar.
+   `clip` corta esse excesso sem criar contexto de rolagem — `hidden` criaria, e
+   isso quebraria o position:sticky do topo e da barra de compra. */
+.ld-band, .ld-ctaband, .ld-foot { overflow-x: clip; }
+
+/* Variantes de direção */
+.js-anim [data-mo="direita"] { transform: translateX(28px); }
+.js-anim [data-mo="esquerda"] { transform: translateX(-28px); }
+.js-anim [data-mo="surge"] { transform: scale(.94); }
+.js-anim [data-mo="parado"] { transform: none; }
+
+/* Estado final. A transição só existe aqui, então nada anima no carregamento. */
+.js-anim .mo-dentro {
+  opacity: 1;
+  transform: none;
+  transition: opacity var(--mo-lento) var(--mo-enfase), transform var(--mo-lento) var(--mo-enfase);
+  transition-delay: calc(var(--mo-i, 0) * var(--mo-passo));
+  will-change: auto;
+}
+
+/* ---------------------------------------------------------------
+   Herói: entrada escalonada, orçamento dramático (<600 ms de atraso)
+   --------------------------------------------------------------- */
+.js-anim .ld-hero-txt > *,
+.js-anim .ld-panel { opacity: 0; transform: translateY(16px); }
+.js-anim .ld-panel { transform: translateX(28px); }
+.js-anim .ld-hero-txt > .mo-dentro,
+.js-anim .ld-panel.mo-dentro { opacity: 1; transform: none; }
+
+/* ---------------------------------------------------------------
+   A grade da semana se monta sozinha
+   É a micro-história do produto: grade vazia -> turnos entram ->
+   a cobertura fecha -> a lacuna e o alerta aparecem.
+   Camada primária: as pílulas. Secundária: os números de cobertura.
+   Ambiente: a lacuna âmbar pulsa uma vez quando chega.
+   --------------------------------------------------------------- */
+.js-anim .ld-pgrid > i,
+.js-anim .ld-pgrid > span,
+.js-anim .ld-pgrid > b { opacity: 0; transform: scale(.82); }
+.js-anim .ld-pgrid > span,
+.js-anim .ld-pgrid > b { transform: translateX(-8px); }
+.js-anim .ld-pgrid > .mo-dentro {
+  opacity: 1;
+  transform: none;
+  transition: opacity var(--mo-padrao) var(--mo-ease), transform var(--mo-padrao) var(--mo-ease);
+  transition-delay: calc(var(--mo-i, 0) * 32ms);
+}
+
+/* A lacuna chega e pulsa uma vez: é o ponto que o produto quer que você veja. */
+@keyframes mo-lacuna {
+  0%, 100% { box-shadow: inset 0 0 0 1px var(--ambar), 0 0 0 0 rgba(240, 166, 58, 0); }
+  45% { box-shadow: inset 0 0 0 1px var(--ambar), 0 0 0 7px rgba(240, 166, 58, .32); }
+}
+.js-anim .ld-pgrid > i.g.mo-dentro { animation: mo-lacuna 1.3s var(--mo-ease) .55s 2; }
+
+.js-anim .ld-panel-note { opacity: 0; transform: translateY(10px); }
+.js-anim .ld-panel-note.mo-dentro {
+  opacity: 1; transform: none;
+  transition: opacity var(--mo-padrao) var(--mo-enfase), transform var(--mo-padrao) var(--mo-enfase);
+}
+.js-anim .ld-legend span { opacity: 0; }
+.js-anim .ld-legend span.mo-dentro { opacity: 1; transition: opacity var(--mo-padrao) var(--mo-ease); transition-delay: calc(var(--mo-i, 0) * 40ms); }
+
+/* ---------------------------------------------------------------
+   Passos numerados: a régua pinho é desenhada antes do texto subir
+   --------------------------------------------------------------- */
+.js-anim .ld-step { border-top-color: transparent; }
+.js-anim .ld-step::after {
+  content: ""; position: absolute; left: 0; top: -2px; height: 2px; width: 100%;
+  background: var(--pinho); transform: scaleX(0); transform-origin: left;
+}
+.ld-step { position: relative; }
+.js-anim .ld-step.mo-dentro::after {
+  transform: scaleX(1);
+  transition: transform var(--mo-lento) var(--mo-ease);
+  transition-delay: calc(var(--mo-i, 0) * var(--mo-passo));
+}
+
+/* ---------------------------------------------------------------
+   Prints do produto: a sombra chega depois da imagem (follow-through)
+   --------------------------------------------------------------- */
+.js-anim .ld-shot figure { box-shadow: 0 0 0 0 rgba(20, 32, 27, 0); }
+.js-anim .ld-shot figure.mo-dentro {
+  box-shadow: var(--shadow-md);
+  transition: opacity var(--mo-lento) var(--mo-enfase), transform var(--mo-lento) var(--mo-enfase), box-shadow var(--mo-lento) var(--mo-ease) 160ms;
+}
+
+/* ---------------------------------------------------------------
+   Micro-interações
+   --------------------------------------------------------------- */
+.ld-card { transition: transform var(--mo-padrao) var(--mo-ease), border-color var(--mo-padrao) var(--mo-ease), box-shadow var(--mo-padrao) var(--mo-ease); }
+.ld-card:hover { transform: translateY(-3px); border-color: var(--pinho); box-shadow: var(--shadow-md); }
+.ld-card-icon { transition: transform var(--mo-padrao) var(--mo-ease); }
+.ld-card:hover .ld-card-icon { transform: scale(1.08) rotate(-3deg); }
+
+.ld-rule { transition: background-color var(--mo-rapido) var(--mo-ease); }
+.ld-rule:hover { background: var(--pinho-soft); }
+
+.ld-shot figure img { transition: transform var(--mo-lento) var(--mo-ease); }
+.ld-shot figure:hover img { transform: scale(1.02); }
+
+/* Link do topo com sublinhado que corre */
+.ld-top-nav a { position: relative; }
+.ld-top-nav a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px;
+  background: var(--menta); transform: scaleX(0); transform-origin: right;
+  transition: transform var(--mo-padrao) var(--mo-ease);
+}
+.ld-top-nav a:hover::after { transform: scaleX(1); transform-origin: left; }
+
+/* Resposta ao toque nos botões */
+.sc-btn-ambar.ld-btn-lg:active { transform: scale(.985); }
+.sc-btn, .sc-btn-secondary { transition: background-color var(--mo-rapido) var(--mo-ease), border-color var(--mo-rapido) var(--mo-ease), transform var(--mo-rapido) var(--mo-ease); }
+.sc-btn-secondary:active { transform: scale(.985); }
+
+/* FAQ: o conteúdo entra quando abre */
+@keyframes mo-faq { from { opacity: 0; transform: translateY(-8px); } }
+.ld-faq details[open] .ld-ans { animation: mo-faq var(--mo-padrao) var(--mo-ease); }
+.ld-faq summary::after { transition: transform var(--mo-padrao) var(--mo-ease); }
+
+/* Topo ganha sombra e encolhe quando a página rola */
+.ld-top { transition: box-shadow var(--mo-padrao) var(--mo-ease), background-color var(--mo-padrao) var(--mo-ease); }
+.ld-top.mo-rolado { box-shadow: 0 6px 24px -12px rgba(0, 0, 0, .7); }
+.ld-top-in { transition: height var(--mo-padrao) var(--mo-ease); }
+.ld-top.mo-rolado .ld-top-in { height: 56px; }
+.ld-top-in img { transition: height var(--mo-padrao) var(--mo-ease); }
+.ld-top.mo-rolado .ld-top-in img { height: 22px; }
+
+/* Barra fixa com a curva da casa */
+.ld-sticky { transition: transform var(--mo-padrao) var(--mo-enfase); }
+
+/* Contador: trava a largura para o número não empurrar o texto ao contar */
+.mo-contador { font-variant-numeric: tabular-nums; }
+
+/* ---------------------------------------------------------------
+   Quem pediu menos movimento recebe a página inteira, parada
+   --------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .js-anim [data-mo],
+  .js-anim .ld-sec-head > *,
+  .js-anim .ld-card,
+  .js-anim .ld-step,
+  .js-anim .ld-shot > *,
+  .js-anim .ld-rule,
+  .js-anim .ld-offer-list li,
+  .js-anim .ld-offer-card,
+  .js-anim .ld-ctaband-in > *,
+  .js-anim .ld-faq details,
+  .js-anim .ld-foot-in > *,
+  .js-anim .ld-hero-txt > *,
+  .js-anim .ld-panel,
+  .js-anim .ld-panel-note,
+  .js-anim .ld-pgrid > i,
+  .js-anim .ld-pgrid > span,
+  .js-anim .ld-pgrid > b,
+  .js-anim .ld-legend span {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+  .js-anim .ld-step { border-top-color: var(--pinho); }
+  .js-anim .ld-step::after { transform: scaleX(1); }
+  .js-anim .ld-shot figure { box-shadow: var(--shadow-md); }
+  .ld-card:hover, .ld-shot figure:hover img, .sc-btn-ambar.ld-btn-lg:active { transform: none; }
+  .ld-faq details[open] .ld-ans { animation: none; }
+}
